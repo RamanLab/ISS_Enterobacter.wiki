@@ -4,7 +4,7 @@
 
 For this article we mainly have three objectives
 
-1. Analysis of _Enterobacter bugandensis_ genomes
+### 1. Analysis of _Enterobacter bugandensis_ genomes
 
 We listed all the Enterobacter bugandensis genomes present in NCBI using Entrez Direct (EDirect)
 
@@ -12,7 +12,7 @@ We listed all the Enterobacter bugandensis genomes present in NCBI using Entrez 
 esearch -query '"Enterobacter bugandensis"[ORGN] AND (latest[filter] AND all[filter] NOT anomalous[filter])' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > E_bugandensis_accessions.txt
 ```
 
-Then the genomes (including the outgroup) were downloaded using bit package (https://github.com/AstrobioMike/bit) and then unzip it
+Then the genomes were downloaded using bit package (https://github.com/AstrobioMike/bit) and then unzip it
 
 ```bash
 # Download the genomes using bit package
@@ -30,12 +30,44 @@ realpath *.fa > query_file.txt
 fastANi -q GCF_900324475.1.fa --rl /path/to/query_file.txt -o output.txt
 ```
 
-We used GToTree (https://github.com/AstrobioMike/GToTree) to construct the phylogenetic tree of the _E. bugandensis_ genomes with keeping _Xenorhabdus nematophila_ as an outgroup
+We used GToTree (https://github.com/AstrobioMike/GToTree) to construct the phylogenetic tree of the _E. bugandensis_ genomes 
 
 ```bash
-# Compiled all the genomes (including outgroup)
+# Compiled all the genomes
 ls *.fa > fasta_files.txt                                                                                                                                                                                
 # Running GToTree
 GToTree -f fasta_files.txt -H Gammaproteobacteria -t -L Species,Strain -j 100 -o GToTree
 ```
 
+
+
+### 2. Presence of _Enterobacter bugandensis_ in International Space Station (ISS) metagenome
+
+### 3. Metabolic interactions of _Enterobacter bugandensis_ with co-existing communities
+
+We predicted the minimal microbiome for the identified communities using MetQuest2 (https://github.com/RamanLab/metquest2) 
+
+```python
+from metquest import minimal_media_from_cobrapy
+
+path = '/path/to/directory/with/models'
+outputfilename = '/path/to/output.txt'
+essential_mets = '/path/to/essential metabolites.txt'
+
+minimal_media_from_cobrapy(path, outputfilename, essential_mets)
+```
+Note: Essential metabolite argument is obsolete now. 
+
+We simulate the models for calculating pairwise MSI using MetQuest2 with minimal medium with added co-factors
+```python
+from metquest import calculate_pairwiseMSI
+
+path = '/path/to/directory/with/models'
+medium_file = '/path/to/medium.txt'
+
+calculate_pairwiseMSI(path, medium_file)
+```
+
+We used SteadyCom (https://github.com/maranasgroup/SteadyCom) to estimate the nature of the microbial interactions with the _E. bugandensis_ in the ISS communities
+
+SteadyCom code is attached in the main repository `SteadyCom_interaction.m`
