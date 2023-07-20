@@ -70,4 +70,4 @@ calculate_pairwiseMSI(path, medium_file)
 
 We used SteadyCom (https://github.com/maranasgroup/SteadyCom) to estimate the nature of the microbial interactions with the _E. bugandensis_ in the ISS communities
 
-SteadyCom code is attached in the main repository `SteadyCom_interaction.m`
+SteadyCom code is attached in the main repository [steadycom_interactions.m](https://github.com/RamanLab/ISS_Enterobacter/blob/main/Metabolic%20Modeling/steadycom_interactions.m)
