@@ -39,6 +39,18 @@ ls *.fa > fasta_files.txt
 GToTree -f fasta_files.txt -H Gammaproteobacteria -t -L Species,Strain -j 100 -o GToTree
 ```
 
+We further used Snippy (https://github.com/tseemann/snippy) to identify mutations in the _E. bugandensis_ genomes with respect to its Type Strain (EB-247)
+
+```bash
+# Example run: identifying mutations for IF2SW-F3 (GCF_013403425.1.fa) wrt EB-247 (GCF_900075565.1.fa)
+snippy --outdir IF2SW-F3 --ref GCF_900075565.1.fa --ctgs GCF_013403425.1.fa                                                                                                                                                                          
+```
+
+
+
+
+
+
 
 ***
 
