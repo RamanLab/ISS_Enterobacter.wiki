@@ -46,7 +46,16 @@ We further used Snippy (https://github.com/tseemann/snippy) to identify mutation
 snippy --outdir IF2SW-F3 --ref GCF_900075565.1.fa --ctgs GCF_013403425.1.fa                                                                                                                                                                          
 ```
 
+We re-annotated the genomes using Prokka (https://github.com/tseemann/prokka) and constructed a pan-genome using Panaroo (https://github.com/gtonkinhill/panaroo)
 
+```bash
+# Annotating genomes iteratively 
+while read p; do prokka --outdir "$p" --cpus 50 "$p"; done<fasta_files.txt
+
+# Extract all the annotated gff files into one folder and process Panaroo
+# Pan-genome construction
+panaroo -i *.gff -o ./results/ --clean-mode strict -t 80 --remove-invalid-genes -f 0.7 --merge_paralogs --aligner clustal --core_threshold 0.95
+```
 
 
 
