@@ -40,10 +40,31 @@ GToTree -f fasta_files.txt -H Gammaproteobacteria -t -L Species,Strain -j 100 -o
 ```
 
 
+***
 
 ### 2. Presence of _Enterobacter bugandensis_ in International Space Station (ISS) metagenome
 
+Metagenome raw sequences are available here: [https://www.ncbi.nlm.nih.gov/bioproject/PRJNA438545](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA438545)
+
+```bash
+# List all the SRR IDs present in the project
+esearch -db sra -query PRJNA438545 | efetch -format runinfo |cut -d "," -f 1 > SRRid.list
+
+# Download them using fastq-dump
+parallel --jobs 4 "fastq-dump --split-files --origfmt --gzip {}" ::: SRRid.list
+```
+
+We performed quality control and taxonomy prediction using the MetaSUB-CAMP Pipeline (selected parameters are described in the Methods section)
+
+A detailed pipeline is available here: [https://github.com/MetaSUB-CAMP](https://github.com/MetaSUB-CAMP)
+
+
+
+
+***
 ### 3. Metabolic interactions of _Enterobacter bugandensis_ with co-existing communities
+
+Models can be found here: [https://narrative.kbase.us/narrative/151913](https://narrative.kbase.us/narrative/151913)
 
 We predicted the minimal microbiome for the identified communities using MetQuest2 (https://github.com/RamanLab/metquest2) 
 
