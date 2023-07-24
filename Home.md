@@ -58,7 +58,7 @@ We performed quality control and taxonomy prediction using the MetaSUB-CAMP Pipe
 
 A detailed pipeline is available here: [https://github.com/MetaSUB-CAMP](https://github.com/MetaSUB-CAMP)
 
-
+We analyzed the output of Bracken using the code [metagenomicsanalysis.py](https://github.com/RamanLab/ISS_Enterobacter/blob/main/Metagenomics/metagenomicsanalysis.py) attached in the main repository.
 
 
 ***
