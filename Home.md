@@ -34,7 +34,7 @@ We used GToTree (https://github.com/AstrobioMike/GToTree) to construct the phylo
 
 ```bash
 # Compiled all the genomes
-ls *.fa > fasta_files.txt                                                                                                                                                                                
+ls *.fa > fasta_files.txt
 # Running GToTree
 GToTree -f fasta_files.txt -H Gammaproteobacteria -t -L Species,Strain -j 100 -o GToTree
 ```
@@ -43,7 +43,7 @@ We further used Snippy (https://github.com/tseemann/snippy) to identify mutation
 
 ```bash
 # Example run: identifying mutations for IF2SW-F3 (GCF_013403425.1.fa) wrt EB-247 (GCF_900075565.1.fa)
-snippy --outdir IF2SW-F3 --ref GCF_900075565.1.fa --ctgs GCF_013403425.1.fa                                                                                                                                                                          
+snippy --outdir IF2SW-F3 --ref GCF_900075565.1.fa --ctgs GCF_013403425.1.fa
 ```
 
 We re-annotated the genomes using Prokka (https://github.com/tseemann/prokka) and constructed a pan-genome using Panaroo (https://github.com/gtonkinhill/panaroo)
@@ -55,8 +55,16 @@ while read p; do prokka --outdir "$p" --cpus 50 "$p"; done<fasta_files.txt
 # Extract all the annotated gff files into one folder and process Panaroo
 # Pan-genome construction
 panaroo -i *.gff -o ./results/ --clean-mode strict -t 80 --remove-invalid-genes -f 0.7 --merge_paralogs --aligner clustal --core_threshold 0.95
+
+# Tree construction from pan-genome core-alignment
+iqtree -s core_gene_alignment_filtered.aln --prefix ebug -T 40 -fast -m GTR+G 
 ```
 
+We used python-based cogclassifier (https://pypi.org/project/cogclassifier/) to identified the Cluster of Orthologous Genes in all the _E. bugandensis_ genomes
+```bash
+# Identifying COGs
+while read p; do COGclassifier -i  "$p"/*.faa -o ./cogclassification/"$p"; done <files.txt 
+```
 
 
 
