@@ -66,7 +66,10 @@ We used python-based cogclassifier (https://pypi.org/project/cogclassifier/) to 
 while read p; do COGclassifier -i  "$p"/*.faa -o ./cogclassification/"$p"; done <files.txt 
 ```
 
-
+We used Scoary (https://github.com/AdmiralenOla/Scoary) to estimate the genome-wide associations among 4,696 gene sequences, ranging from 5 to 100% occurrence across all genomes
+```bash
+scoary -g gene_presence_absence.csv -t traits.csv --threads 60 -s 4
+```
 
 
 ***
